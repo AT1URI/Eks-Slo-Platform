@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+apps/frontend/build/
+operator/bin/
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.env
+*.pem
+*.crt
+*.key

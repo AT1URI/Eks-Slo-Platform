@@ -1,0 +1,12 @@
+apiVersion: platform.eks.io/v1alpha1
+kind: SloGuard
+metadata:
+  name: backend-slo
+  namespace: eks-slo-platform
+spec:
+  targetRollout: backend
+  prometheusURL: http://prometheus-operated.monitoring.svc.cluster.local:9090
+  maxErrorRate: 0.01
+  maxP99Seconds: 0.25
+  consecutiveBreaches: 2
+  cooldownSeconds: 120

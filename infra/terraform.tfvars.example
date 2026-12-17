@@ -1,0 +1,12 @@
+aws_region          = "ap-south-1"
+project_name        = "eks-slo-platform"
+environment         = "dev"
+eks_cluster_version = "1.32"
+
+github_repositories = [
+  {
+    org    = "AT1URI"
+    repo   = "eks-slo-platform"
+    branch = "main"
+  }
+]

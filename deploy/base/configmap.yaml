@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: eks-slo-platform
+data:
+  FLASK_DEBUG: "0"
+  OTEL_SERVICE_NAME: "eks-slo-backend"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "otel-collector.monitoring.svc.cluster.local:4317"
+  DB_POOL_SIZE: "5"
+  DB_MAX_OVERFLOW: "5"

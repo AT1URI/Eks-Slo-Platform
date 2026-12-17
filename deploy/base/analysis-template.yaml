@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: backend-slo-gate
+  namespace: eks-slo-platform
+spec:
+  metrics:
+    - name: http-5xx-error-rate
+      interval: 30s
+      count: 4
+      failureLimit: 1
+      successCondition: result[0] <= 0.01
+      provider:
+        prometheus:
+          address: http://prometheus-operated.monitoring.svc.cluster.local:9090
+          query: |
+            sum(rate(http_requests_total{status=~"5.."}[1m]))
+            /
+            clamp_min(sum(rate(http_requests_total[1m])), 1)
+    - name: http-p99-latency-seconds
+      interval: 30s
+      count: 4
+      failureLimit: 1
+      successCondition: result[0] <= 0.25
+      provider:
+        prometheus:
+          address: http://prometheus-operated.monitoring.svc.cluster.local:9090
+          query: |
+            histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))

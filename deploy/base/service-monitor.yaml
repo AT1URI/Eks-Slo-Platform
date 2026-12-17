@@ -1,0 +1,47 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: backend-metrics
+  namespace: eks-slo-platform
+  labels:
+    release: kube-prometheus-stack
+spec:
+  selector:
+    matchLabels:
+      app: backend
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: backend-slo-rules
+  namespace: eks-slo-platform
+  labels:
+    release: kube-prometheus-stack
+spec:
+  groups:
+    - name: eks-slo-platform.rules
+      rules:
+        - alert: HighErrorBudgetBurnRate
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(http_requests_total[5m])), 1)
+            ) > 0.01
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "5xx error rate exceeded 1% SLO threshold"
+        - alert: HighP99Latency
+          expr: |
+            histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.25
+          for: 3m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Backend P99 latency exceeded 250ms"

@@ -1,0 +1,20 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-immutable-image-tag
+      match:
+        any:
+          - resources:
+              kinds: ["Pod"]
+              namespaces: ["eks-slo-platform"]
+      validate:
+        message: "Mutable ':latest' image tags are forbidden; pin to a release tag or SHA256 digest."
+        pattern:
+          spec:
+            containers:
+              - image: "!*:latest"
