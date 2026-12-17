@@ -68,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run Trivy IaC misconfiguration scan
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "config"
           scan-ref: "."
@@ -78,7 +78,7 @@ jobs:
           output: "trivy-iac.sarif"
       - name: Upload IaC SARIF
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: "trivy-iac.sarif"
 
@@ -106,7 +106,7 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: sigstore/cosign-installer@v3.7.0
+      - uses: sigstore/cosign-installer@v4.1.4
 
       - name: Normalize lowercase GHCR owner
         id: meta
@@ -121,7 +121,7 @@ jobs:
           tags: ${{ env.REGISTRY }}/${{ steps.meta.outputs.owner }}/${{ matrix.image }}:${{ github.sha }}
 
       - name: Trivy container vulnerability gate
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "${{ env.REGISTRY }}/${{ steps.meta.outputs.owner }}/${{ matrix.image }}@${{ steps.build.outputs.digest }}"
           exit-code: "1"
@@ -129,7 +129,7 @@ jobs:
           ignore-unfixed: true
 
       - name: Generate SPDX SBOM
-        uses: anchore/sbom-action@v0.17.8
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: "${{ env.REGISTRY }}/${{ steps.meta.outputs.owner }}/${{ matrix.image }}@${{ steps.build.outputs.digest }}"
           format: spdx-json

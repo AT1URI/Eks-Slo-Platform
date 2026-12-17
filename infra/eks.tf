@@ -5,7 +5,9 @@ module "eks" {
   cluster_name    = "${var.project_name}-${var.environment}"
   cluster_version = var.eks_cluster_version
 
-  cluster_endpoint_public_access           = true
+  cluster_endpoint_public_access           = false
+  cluster_endpoint_private_access          = true
+  cluster_enabled_log_types                = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
   enable_cluster_creator_admin_permissions = true
   bootstrap_self_managed_addons            = false
 

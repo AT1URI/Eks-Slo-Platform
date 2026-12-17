@@ -2,6 +2,11 @@ resource "aws_ecr_repository" "backend" {
   name                 = "${var.project_name}-backend"
   image_tag_mutability = "IMMUTABLE"
 
+  encryption_configuration {
+    encryption_type = "KMS"
+    kms_key         = aws_kms_key.platform_kms.arn
+  }
+
   image_scanning_configuration {
     scan_on_push = true
   }
@@ -11,6 +16,11 @@ resource "aws_ecr_repository" "frontend" {
   name                 = "${var.project_name}-frontend"
   image_tag_mutability = "IMMUTABLE"
 
+  encryption_configuration {
+    encryption_type = "KMS"
+    kms_key         = aws_kms_key.platform_kms.arn
+  }
+
   image_scanning_configuration {
     scan_on_push = true
   }
@@ -19,6 +29,11 @@ resource "aws_ecr_repository" "frontend" {
 resource "aws_ecr_repository" "operator" {
   name                 = "${var.project_name}-slo-operator"
   image_tag_mutability = "IMMUTABLE"
+
+  encryption_configuration {
+    encryption_type = "KMS"
+    kms_key         = aws_kms_key.platform_kms.arn
+  }
 
   image_scanning_configuration {
     scan_on_push = true
@@ -70,8 +85,10 @@ resource "aws_iam_role_policy" "github_ecr_push" {
     Version = "2012-10-17"
     Statement = [
       {
-        Effect   = "Allow"
-        Action   = ["ecr:GetAuthorizationToken"]
+        Effect = "Allow"
+        Action = ["ecr:GetAuthorizationToken"]
+        # AWS IAM requires Resource="*" for ecr:GetAuthorizationToken
+        #trivy:ignore:AVD-AWS-0057
         Resource = "*"
       },
       {
