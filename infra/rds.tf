@@ -51,9 +51,10 @@ resource "aws_db_instance" "postgres" {
   publicly_accessible        = false
   db_subnet_group_name       = module.vpc.database_subnet_group_name
   vpc_security_group_ids     = [aws_security_group.rds.id]
-  storage_encrypted          = true
-  storage_type               = "gp3"
-  kms_key_id                 = aws_kms_key.platform_kms.arn
+  storage_encrypted                   = true
+  storage_type                        = "gp3"
+  kms_key_id                          = aws_kms_key.platform_kms.arn
+  iam_database_authentication_enabled = true
   backup_retention_period    = var.db_settings.backup_retention_period
   auto_minor_version_upgrade = true
   deletion_protection        = var.db_settings.deletion_protection

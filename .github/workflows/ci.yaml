@@ -72,6 +72,7 @@ jobs:
         with:
           scan-type: "config"
           scan-ref: "."
+          trivyignores: ".trivyignore"
           exit-code: "1"
           severity: "CRITICAL,HIGH"
           format: "sarif"

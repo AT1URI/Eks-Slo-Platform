@@ -1,0 +1,4 @@
+# Upstream terraform-aws-modules/eks/aws creates default node-group egress 0.0.0.0/0
+# required for EKS worker nodes to reach AWS APIs, ECR, and package mirrors via NAT.
+AVD-AWS-0104
+AWS-0104
