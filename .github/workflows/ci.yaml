@@ -67,7 +67,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Trivy IaC misconfiguration scan
+      - name: Run Trivy IaC misconfiguration scan (SARIF)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "config"
+          scan-ref: "."
+          trivyignores: ".trivyignore"
+          exit-code: "0"
+          format: "sarif"
+          output: "trivy-iac.sarif"
+      - name: Enforce CRITICAL/HIGH IaC security gate
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "config"
@@ -75,8 +84,7 @@ jobs:
           trivyignores: ".trivyignore"
           exit-code: "1"
           severity: "CRITICAL,HIGH"
-          format: "sarif"
-          output: "trivy-iac.sarif"
+          format: "table"
       - name: Upload IaC SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@v4
