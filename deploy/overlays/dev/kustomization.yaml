@@ -4,6 +4,6 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/at1uri/eks-slo-backend
-    newTag: 6c67bf04aae280fdd2ee07631d280c101054f913
+    newTag: b268cbbcaeaabeb3999bb52ecd2e2652e0629a5f
   - name: ghcr.io/at1uri/eks-slo-frontend
-    newTag: 6c67bf04aae280fdd2ee07631d280c101054f913
+    newTag: b268cbbcaeaabeb3999bb52ecd2e2652e0629a5f
