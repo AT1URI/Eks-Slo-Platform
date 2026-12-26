@@ -8,7 +8,7 @@ RUN npm ci --no-audit --no-fund && npm install --no-save @tailwindcss/forms
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31-alpine AS runtime
 
 USER 0
 RUN apk upgrade --no-cache
